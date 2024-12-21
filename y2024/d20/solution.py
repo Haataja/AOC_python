@@ -14,16 +14,38 @@ def parse(data):
             elif rows[row][col] == "E":
                 end = (row, col)
 
-    return start, end, walls
+    return start, end, walls, len(rows), len(rows[0])
+
+
+def find_till_the_end(start, end, walls):
+    current = start
+    steps = [start]
+    got_to_end = True
+    while current != end:
+        direction = list(map(lambda x: (current[0] + x[0], current[1] + x[1]), [e.value for e in Direction]))
+        step = list(filter(lambda x: x not in walls and x not in steps, direction))
+        if len(step) > 0:
+            steps.append(step[0])
+            current = step[0]
+        else:
+            got_to_end = False
+            break
+
+    if got_to_end:
+        return steps
+    else:
+        return []
 
 
 def part1(data):
     """Solve part 1."""
+    direction_list = [e.value for e in Direction]
+    cheats = []
     number_sum = 0
-    (start, end, walls) = data
-    for r in range(15):
+    (start, end, walls, max_rows, max_cols) = data
+    for r in range(max_rows):
         row = []
-        for c in range(15):
+        for c in range(max_cols):
             if (r, c) in walls:
                 row.append("#")
             elif (r, c) == start:
@@ -34,16 +56,32 @@ def part1(data):
                 row.append(".")
         print("".join(row))
 
-    current = start
-    steps = [start]
-    while current != end:
-        direction = list(map(lambda x: (current[0] + x[0], current[1] + x[1]), [e.value for e in Direction]))
-        step = list(filter(lambda x: x not in walls and x not in steps, direction))
-        steps.append(step[0])
-        current = step[0]
+    steps = find_till_the_end(start, end, walls)
 
+    for step_index in range(len(steps)):
+        direction = list(map(lambda x: (steps[step_index][0] + x[0], steps[step_index][1] + x[1]), direction_list))
+        available = list(filter(lambda x: x not in steps, direction))
+        second_step = []
+        for a in available:
+            second_step.append((2 * a[0] - steps[step_index][0], 2 * a[1] - steps[step_index][1]))
+        # print("current {},  second step {}".format(steps[step_index], second_step))
+        for s in second_step:
+            if s in steps:
+                index = steps.index(s)
+                # print("Cheat at {} -> {} ({} {}) saved {}".format(steps[step_index],steps[index], step_index, index, index - step_index - 2))
+                if index - step_index - 2 > 0:
+                    cheats.append(index - step_index - 2)
 
-
+    cheats.sort()
+    blaa = {}
+    for cheat in cheats:
+        if cheat >= 100:
+            number_sum += 1
+        if cheat in blaa:
+            blaa[cheat] += 1
+        else:
+            blaa[cheat] = 1
+    print(blaa)
     return number_sum
 
 
@@ -85,5 +123,5 @@ if __name__ == "__main__":
     test()
 
     puzzle_input = puzzle.input_data
-    #solutions = solve(puzzle_input)
-    #print("\n".join(str(solution) for solution in solutions))
+    solutions = solve(puzzle_input)
+    print("\n".join(str(solution) for solution in solutions))

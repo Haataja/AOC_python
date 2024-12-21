@@ -24,3 +24,5 @@ I am total rookie with this language so challenging my self and learning new is 
 - Reindeer Maze
 - Chronospatial Computer (1/2)
 - RAM Run
+- Linen Layout (0/2)
+- Race Condition (1/2)
