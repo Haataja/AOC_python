@@ -6,6 +6,7 @@ I am total rookie with this language so challenging my self and learning new is 
 # Puzzles
 ## 2026
 - Dusty Shed
+- Fulminating Farmland
 
 ## 2024
 
