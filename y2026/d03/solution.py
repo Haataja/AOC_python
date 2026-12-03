@@ -31,11 +31,12 @@ def part2(data):
     squares = 0
     while data:
         tree = data.pop(0)
-        # WAAAY too slow could not get an answer
+        # WAAAY too slow, but gets the answer
+        #print(tree)
         for remainingTree in data:
             relative = (tree[0]- remainingTree[0] , tree[1] - remainingTree[1])
-            if (len(list(filter(lambda x: x == (tree[0] + abs(relative[1]), tree[1] - abs(relative[0])), data))) > 0 and
-                    len(list(filter(lambda x: x == (tree[0] + abs(relative[1]) - relative[0], tree[1] - abs(relative[0]) - relative[1]), data))) > 0):
+            if (len(list(filter(lambda x: x == (tree[0] + relative[1], tree[1] - relative[0]), data))) > 0 and
+                    len(list(filter(lambda x: x == (tree[0] + relative[1] - relative[0], tree[1] - relative[0] - relative[1]), data))) > 0):
                 squares += 1
 
     return squares
@@ -79,6 +80,7 @@ if __name__ == "__main__":
     puzzle = Puzzle(year=2026, day=3)
     print(puzzle.examples)
     test()
+    # 3210 too high
 
     puzzle_input = puzzle.input_data
     solutions = solve(puzzle_input)
