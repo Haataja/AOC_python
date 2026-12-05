@@ -9,6 +9,7 @@ I am total rookie with this language so challenging my self and learning new is 
 - Fulminating Farmland
 - Foggy Forest
 - Perilous Pier
+- Rhythmic Factory
 
 
 ## 2024
